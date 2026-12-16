@@ -10,6 +10,7 @@ import (
 	"io"
 	"path"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -33,6 +34,7 @@ type register struct {
 var (
 	automatic = regexp.MustCompile(`^immich-db-backup-.*\.sql(\.gz)?$`)
 	scripted  = regexp.MustCompile(`^immich-database\.sql(\.gz)?$`)
+	millis    = regexp.MustCompile(`^immich-db-backup-(\d{13})\.`) // v1.132
 	stamp     = regexp.MustCompile(`^immich-db-backup-(\d{8}T\d{6})-(v[0-9][^-]*(?:-rc\.\d+)?)`)
 )
 
@@ -53,6 +55,11 @@ func dumpTime(p string, mtime time.Time) time.Time {
 	if m := stamp.FindStringSubmatch(path.Base(p)); m != nil {
 		if t, err := time.ParseInLocation("20060102T150405", m[1], time.Local); err == nil {
 			return t
+		}
+	}
+	if m := millis.FindStringSubmatch(path.Base(p)); m != nil {
+		if ms, err := strconv.ParseInt(m[1], 10, 64); err == nil {
+			return time.UnixMilli(ms)
 		}
 	}
 	return mtime

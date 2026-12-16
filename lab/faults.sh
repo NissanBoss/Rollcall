@@ -131,7 +131,7 @@ check 1 "it stops before its end" "the dump ends early" here
 new
 rm "$(newest)"
 d=$(newest)
-mv "$d" "$(sed -E "s/backup-[0-9]{8}/backup-$(date -d '9 days ago' +%Y%m%d)/" <<<"$d")"
+mv "$d" "$(sed -E "s/backup-[0-9]{8}T/backup-$(date -d '9 days ago' +%Y%m%d)T/; s/backup-[0-9]{13}/backup-$(date -d '9 days ago' +%s000)/" <<<"$d")"
 check 1 "files Immich has never heard of" "the dumps stopped nine days ago" here
 
 new day1

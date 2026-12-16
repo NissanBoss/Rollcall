@@ -160,6 +160,12 @@ func TestEveryFault(t *testing.T) {
 			b["immich/library/admin/2026/a.jpg"] = b[photo(two)]
 			delete(b, photo(two))
 		}, options{}, exitLost, "1 photo is here under another name"},
+		{"dumps stopped, named the old way", []row{one}, func(b backup) {
+			stopped := tonight.AddDate(0, 0, -9).UnixMilli()
+			b[fmt.Sprintf("immich/backups/immich-db-backup-%d.sql.gz", stopped)] = b[lastNight]
+			delete(b, lastNight)
+			b[photo(three)] = "new"
+		}, options{}, exitLost, "9 days old"},
 		{"dumps stopped", []row{one, two}, func(b backup) { b[photo(three)] = "new" }, options{now: tonight.AddDate(0, 0, 9)}, exitLost, "9 days old"},
 		{"old copy, whole", []row{one, two}, nil, options{now: tonight.AddDate(0, 0, 9)}, exitAll, "fine for an old copy"},
 		{"server set up again", nil, func(b backup) { b[photo(one)] = one.body }, options{}, exitLost, "the database is empty and the folders are not"},

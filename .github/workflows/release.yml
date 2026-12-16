@@ -1,0 +1,70 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+
+      # build.sh checks formatting, runs vet and runs the tests first.
+      - name: Build the packages
+        run: |
+          sh build.sh
+          ls -lh dist/*.zip dist/*.tar.gz
+
+      - name: Prepare the release notes
+        run: |
+          if [ -f CHANGELOG.md ]; then
+            awk -v wanted="## $GITHUB_REF_NAME" '
+              $0 == wanted { inside = 1; next }
+              /^## / { inside = 0 }
+              inside { print }
+            ' CHANGELOG.md > notes.md
+          fi
+          touch notes.md
+          cat >> notes.md <<'END'
+
+          ## Download
+
+          Take the package for your system, unpack it, and run the binary.
+          There is nothing to install.
+
+          | System | Package |
+          |---|---|
+          | Windows | `rollcall-windows.zip` |
+          | Linux | `rollcall-linux.tar.gz` |
+          | Linux on ARM | `rollcall-linux-arm.tar.gz` |
+          | Mac with Apple silicon | `rollcall-mac-apple.tar.gz` |
+          | Mac with Intel | `rollcall-mac-intel.tar.gz` |
+
+          Point it at a copy of your Immich backup. It reads the database
+          dump and the files, and names the photos that would not come back.
+
+          It never writes to the backup and never opens a socket.
+          END
+          echo "--- notes ---"
+          cat notes.md
+
+      - name: Publish
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            dist/rollcall-windows.zip
+            dist/rollcall-linux.tar.gz
+            dist/rollcall-linux-arm.tar.gz
+            dist/rollcall-mac-apple.tar.gz
+            dist/rollcall-mac-intel.tar.gz
+          body_path: notes.md

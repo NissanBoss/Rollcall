@@ -34,7 +34,7 @@ func sources(t *testing.T) []string {
 func TestItOnlyImportsWhatItNeeds(t *testing.T) {
 	allowed := map[string]bool{}
 	for _, p := range strings.Fields(`archive/tar bufio bytes compress/gzip crypto/sha1 encoding/hex errors flag
-		fmt io io/fs os path path/filepath regexp sort strings time unicode`) {
+		fmt io io/fs os path path/filepath regexp sort strconv strings time unicode`) {
 		allowed[p] = true
 	}
 	for _, name := range sources(t) {
