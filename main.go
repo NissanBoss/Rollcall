@@ -1,17 +1,8 @@
 package main
 
 // Rollcall reads a backup of an Immich server and says which photos would not
-// come back.
-//
-// Immich keeps the SHA-1 of every file anybody uploads, and the nightly dump
-// of its database has all of them in it. So a backup carries its own register:
-// the dump is the list of who should be there, and the files either answer or
-// they do not. Nothing has to be restored to call it.
-//
-// What a green backup job says is that bytes were copied. It does not say that
-// the database and the photos are from the same week, that the folder on the
-// other disk was included, or that the file called IMG_2041.jpg still has a
-// picture in it.
+// come back. The database dump has the SHA-1 of every upload, so the files can
+// be checked against it without restoring anything.
 
 import (
 	"flag"
@@ -25,9 +16,9 @@ var version = "unreleased"
 
 const (
 	exitAll     = 0
-	exitLost    = 1 // something in this backup would not come back
-	exitBroken  = 2 // there was nothing here to call a roll on
-	exitPartial = 3 // what was checked is fine, and part of it was not checked
+	exitLost    = 1
+	exitBroken  = 2
+	exitPartial = 3
 )
 
 type pairs [][2]string

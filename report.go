@@ -11,9 +11,9 @@ import (
 type pile int
 
 const (
-	Note pile = iota // nothing to do about it
-	Gap              // not checked, so not a pass
-	Lost             // would not come back
+	Note pile = iota
+	Gap
+	Lost
 )
 
 func (p pile) String() string { return [...]string{"NOTE", "GAP ", "LOST"}[p] }
@@ -94,8 +94,7 @@ func (r *roll) render(w io.Writer, all bool) {
 	}
 }
 
-// File names come from whoever uploaded them, and a terminal obeys whatever
-// is printed to it.
+// File names come from whoever uploaded them, escape codes included.
 func printable(s string) string {
 	return strings.Map(func(c rune) rune {
 		if c != '\n' && !unicode.IsPrint(c) {

@@ -1,10 +1,7 @@
 package main
 
-// Everything the backup turned out to have in it, after one pass.
-//
-// The pass cannot know yet which files matter: in a tar the database may come
-// after the photos it describes. So every file that could be one is hashed as
-// it goes by, and the questions are asked at the end.
+// In a tar the database may come after the photos it describes, so anything that
+// could be one is hashed on the way past and the questions wait until the end.
 
 import (
 	"bytes"
@@ -34,8 +31,7 @@ type dump struct {
 type shelf struct {
 	files map[string]held
 	links map[string]string
-	// per copy of Immich found: the newest dump that reads, and every one
-	// that does not
+	// by the folder each copy of Immich sits in
 	good   map[string]*dump
 	bad    map[string][]*dump
 	cutOff error
@@ -111,10 +107,9 @@ func (s *shelf) takeDump(it item, in io.Reader) {
 	s.good[root] = d
 }
 
-// Thumbnails outnumber everything else two to one and Immich makes them again,
-// so they are the one thing not worth the reading. The user id is part of the
-// match because the storage template can file originals by album, and somebody
-// has an album called thumbs.
+// Immich makes thumbnails again, so they are not worth reading. The user id is
+// there because the storage template can file originals under an album called
+// thumbs.
 var thumbnail = regexp.MustCompile(`(^|/)thumbs/[0-9a-f]{8}-[0-9a-f-]{27}/`)
 
 func (s *shelf) worthHashing(p string) bool {
@@ -135,8 +130,6 @@ func (s *shelf) worthHashing(p string) bool {
 	return false
 }
 
-// A library of any size takes hours off a spinning disk, and a program that
-// says nothing for hours gets killed.
 func (s *shelf) tick() {
 	if s.progress == nil || time.Since(s.spoke) < 2*time.Second || !isTerminal(s.progress) {
 		return
@@ -154,9 +147,6 @@ func isTerminal(w io.Writer) bool {
 	return err == nil && st.Mode()&os.ModeCharDevice != 0
 }
 
-// behindLink finds a directory on the way to p that was saved as a link. The
-// backup has the link and not the photos, which is easy to miss because on the
-// live server the path works.
 func (s *shelf) behindLink(p string) string {
 	for dir := p; dir != "." && dir != "/"; dir = path.Dir(dir) {
 		if _, ok := s.links[dir]; ok {

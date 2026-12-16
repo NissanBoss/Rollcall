@@ -43,8 +43,7 @@ busy() {
     api GET jobs | jq '[.[].jobCounts | .active + .waiting + .delayed] | add'
   fi
 }
-# Three quiet readings in a row: a queue goes empty for an instant between the
-# job that lists the work and the ones that do it.
+# The queue goes empty for an instant between one job and the ones it starts.
 settle() {
   local quiet=0
   for _ in $(seq 180); do
@@ -70,9 +69,8 @@ awake() {
   echo "Immich never came up" >&2
   return 1
 }
-# Immich 1.132 sometimes loses its own nightly dump: gzip finishes before
-# pg_dump has reported back, it calls that a failure, and the queue hangs. So
-# this waits for the file and not for the queue, and asks again if need be.
+# In 1.132 gzip can finish before pg_dump reports back, which Immich takes for
+# a failure, and the queue hangs. So wait for the file and not for the queue.
 dumps() { sudo find live/backups -name '*.sql.gz' | wc -l; }
 dump() {
   local had
@@ -98,8 +96,7 @@ mv photos/*2[2-4].jpg "$EXT/"
 ffmpeg -loglevel error -f lavfi -i testsrc=d=2:s=320x240:r=15 -pix_fmt yuv420p photos/clip.mp4
 ffmpeg -loglevel error -f lavfi -i testsrc2=d=1:s=160x120:r=15 -pix_fmt yuv420p "$work/motion.mp4"
 
-# What an older Pixel writes: the clip glued to the end of the JPEG, and how
-# many bytes from the end it starts, said in the XMP.
+# What an older Pixel writes: the clip glued to the end of the JPEG.
 convert -seed 99 -size 800x600 plasma:fractal "$work/still.jpg"
 exiftool -q -overwrite_original -XMP-GCamera:MicroVideo=1 -XMP-GCamera:MicroVideoVersion=1 \
   -XMP-GCamera:MicroVideoOffset="$(stat -c %s "$work/motion.mp4")" "$work/still.jpg"
@@ -125,11 +122,9 @@ settle
 dump
 sudo cp -a live day1
 
-# One photo in the bin and one deleted for good: neither is damage.
 api DELETE assets -H "$json" -d "{\"ids\":[\"${ids[0]}\"]}"
 api DELETE assets -H "$json" -d "{\"ids\":[\"${ids[1]}\"],\"force\":true}"
 settle
-# From here on originals go to library/ under readable names.
 configure '.storageTemplate.enabled = true'
 for f in photos/*1[4-9].jpg photos/*2[0-1].jpg; do upload "$f" >/dev/null; done
 me=$(api GET users/me | jq -r .id)
@@ -139,7 +134,7 @@ sleep 5
 settle
 dump
 
-# And the dump from the script in Immich's documentation, -t and all.
+# The script in Immich's documentation uses -t too.
 docker exec -t rollcall-lab-database-1 pg_dump --clean --if-exists --dbname=immich --username=postgres >script.sql
 sudo cp -a live day2
 dc exec -T database psql -U postgres immich -Atc 'select count(*) from asset' 2>/dev/null ||

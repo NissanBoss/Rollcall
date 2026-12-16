@@ -10,10 +10,8 @@ import (
 	"time"
 )
 
-// A photo uploaded between the nightly dump and the copy of the files is
-// normal, and calling that a broken backup would cry wolf every night. Past a
-// day it means the dumps have stopped. The date of the photo cannot settle it:
-// Immich sets that to when the picture was taken.
+// Photos uploaded between the nightly dump and the copy are normal. Past a day
+// it means the dumps have stopped.
 const freshDump = 26 * time.Hour
 
 type roll struct {
@@ -122,9 +120,8 @@ func (s *shelf) looksLikeImmich(root string) bool {
 	return false
 }
 
-// With the dump kept apart, nothing says where in the backup the photos start,
-// so the photos are asked: their names are random, and the first few that turn
-// up anywhere give it away.
+// The names under upload/ are random, so wherever the first few turn up is
+// where the copy starts.
 func guessRoot(s *shelf, reg *register) string {
 	byName := map[string][]string{}
 	for p := range s.files {
@@ -153,9 +150,8 @@ func guessRoot(s *shelf, reg *register) string {
 	return best
 }
 
-// What the container has called UPLOAD_LOCATION by default, now and before
-// v1.137. The dump usually shows it, but not when every photo is filed by the
-// storage template and none of the paths has a user id in it.
+// For a library filed entirely by the storage template, where no path has a user
+// id to find the root by.
 var usualRoots = []string{"/data/", "/usr/src/app/upload/", "upload/"}
 
 func (reg *register) relative(p string) (string, bool) {
@@ -244,8 +240,7 @@ func (r *roll) callNames(s *shelf, opt options) {
 		case !ok && ph.binned:
 			binned = append(binned, label)
 		case !ok && strings.HasSuffix(ph.path, "-MP.mp4") && strings.Contains(ph.path, "encoded-video/"):
-			// The moving half of a phone's motion photo. Immich cut it out of
-			// the JPEG and writes it again if it is not there.
+			// Immich cuts these out of the JPEG again if they are gone.
 			rebuilt = append(rebuilt, label)
 		case !ok:
 			missing = append(missing, label)
@@ -273,8 +268,7 @@ func (r *roll) callNames(s *shelf, opt options) {
 	for _, p := range r.dump.reg.extras {
 		where, how := r.locate(p, false, opt)
 		if how != here {
-			// A sidecar sits next to its photo, so an external one has
-			// already been counted there.
+			// An external one was already counted with its photo.
 			continue
 		}
 		answered[where] = true
@@ -334,9 +328,8 @@ func (r *roll) callNames(s *shelf, opt options) {
 	}
 }
 
-// Turning on the storage template renames the whole library in one go, and a
-// dump from before it points at names that are gone. Found on Immich 2.7.5,
-// where this called 13 photos lost that were all sitting in library/.
+// Immich 2.7 moves the whole library when the storage template is turned on, and
+// a dump from before that points at names that are gone.
 func (s *shelf) reunite(missing []string, absent map[string][]byte, strangers []string) (lost, unclaimed, moved []string) {
 	bySum := map[string]string{}
 	for _, p := range strangers {
@@ -362,8 +355,6 @@ func (s *shelf) reunite(missing []string, absent map[string][]byte, strangers []
 	return lost, unclaimed, moved
 }
 
-// More files than the database knows about is the one finding with an innocent
-// version, and the count is all there is to tell them apart.
 func (r *roll) judgeStrangers(strangers []string) {
 	n := len(strangers)
 	what := count(n, "file is", "files are") + " here and not in the database"

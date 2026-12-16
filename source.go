@@ -1,10 +1,7 @@
 package main
 
-// Where the backup is read from: a folder, or a tar that goes past once.
-//
 // restic and Borg can both write a snapshot out as a tar, so reading one from
-// stdin covers them without knowing their formats, without running them and
-// without ever being told a password.
+// stdin covers them without running them or being told a password.
 
 import (
 	"archive/tar"
@@ -26,7 +23,7 @@ type item struct {
 	path  string
 	size  int64
 	when  time.Time
-	link  string // where a symlink points
+	link  string
 	same  string // the earlier entry a hard link repeats
 	bytes func() (io.ReadCloser, error)
 }
@@ -44,8 +41,7 @@ func open(name string) (source, error) {
 		return nil, err
 	}
 	if st.IsDir() {
-		// A path that is itself a link has to be followed, or the walk sees
-		// one link and no photos.
+		// WalkDir does not follow a root that is a link.
 		if real, err := filepath.EvalSymlinks(name); err == nil {
 			name = real
 		}
@@ -96,8 +92,7 @@ func (root folder) each(visit func(item)) error {
 		return nil
 	})
 
-	// Newest first, so that the thirteen older dumps Immich keeps are not
-	// parsed only to be thrown away. A tar does not give us the choice.
+	// Newest first, so the older dumps Immich keeps are not parsed for nothing.
 	sort.Slice(dumps, func(i, j int) bool { return dumps[i].path > dumps[j].path })
 	for _, d := range dumps {
 		visit(d)
@@ -153,18 +148,16 @@ func (t *tarball) each(visit func(item)) error {
 		visit(it)
 	}
 
-	// Go reports a tar that stops after any whole file as finished. One that
-	// was finished ends in zeros, and one whose writer was killed does not.
+	// Go takes a tar that stops between two files for a finished one, so look
+	// for the zeros that end it.
 	if !end.blank() {
 		return errors.New("the archive stops without its end marker, so whatever wrote it did not finish")
 	}
-	// Whoever is on the other side of the pipe may still have padding to
-	// write, and closing early would make restic report an error.
+	// Closing the pipe early makes restic report an error.
 	_, err = io.Copy(io.Discard, end)
 	return err
 }
 
-// tail remembers the last block that went past.
 type tail struct {
 	in   io.Reader
 	last [512]byte

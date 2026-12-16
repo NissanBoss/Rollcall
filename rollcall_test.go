@@ -1,8 +1,6 @@
 package main
 
-// These copies are built by hand, so they are only as right as my reading of
-// what Immich writes. The lab in lab/ is the other half: it runs the same
-// faults against dumps made by the real thing, four versions of it.
+// Copies built by hand. The ones a real Immich leaves are in lab/.
 
 import (
 	"archive/tar"
@@ -22,7 +20,6 @@ const owner = "0b9f1c52-93d7-4c0e-a6b5-8a2f6d1e7c44"
 
 var tonight = time.Date(2026, 12, 16, 4, 0, 0, 0, time.Local)
 
-// backup is a path to contents map, with the root of the copy at "immich".
 type backup map[string]string
 
 type row struct {
@@ -191,8 +188,6 @@ func TestEveryFault(t *testing.T) {
 	}
 }
 
-// The newest dump is the one anybody would restore, but the night before is
-// still on the shelf and can say how the photos are.
 func TestABrokenDumpFallsBackToTheOneBefore(t *testing.T) {
 	b := whole(uploaded(1))
 	b["immich/backups/immich-db-backup-20261215T020000-v3.4.2-pg14.19.sql.gz"] = b[lastNight]
@@ -203,8 +198,7 @@ func TestABrokenDumpFallsBackToTheOneBefore(t *testing.T) {
 	}
 }
 
-// Straight out of Immich's own Borg script: another folder, no stamp in the
-// name, CRLF because of docker exec -t, and the relative paths of 2023.
+// Immich's own Borg script: no stamp in the name, CRLF, and relative paths.
 func TestTheDocumentedScriptOnAnOldServer(t *testing.T) {
 	body := "an old picture"
 	old := strings.NewReplacer(
@@ -249,7 +243,6 @@ func TestTwoCopiesHaveToBeToldApart(t *testing.T) {
 	}
 }
 
-// Go calls a tar that stops between two files finished.
 func TestATarThatStopsShortIsNotAPass(t *testing.T) {
 	packed := whole(uploaded(1), uploaded(2), uploaded(3)).tar(t)
 	for _, cut := range []int{len(packed) - 1024, len(packed) - 1024 - 700} {

@@ -19,15 +19,14 @@ type photo struct {
 	name     string
 	sha1     []byte // nil when Immich hashed the path instead of the contents
 	external bool
-	offline  bool // already gone from the live server
+	offline  bool
 	binned   bool
 }
 
 type register struct {
 	photos []photo
-	extras []string // sidecars and profile pictures, which get no hash
-	// What the container called UPLOAD_LOCATION. More than one when a server
-	// was upgraded past the move to /data without rewriting the old rows.
+	extras []string
+	// More than one when a server moved to /data and kept its old rows.
 	roots map[string]bool
 }
 
@@ -37,8 +36,7 @@ var (
 	stamp     = regexp.MustCompile(`^immich-db-backup-(\d{8}T\d{6})-(v[0-9][^-]*(?:-rc\.\d+)?)`)
 )
 
-// Immich writes its own dumps to backups/. The script in its documentation,
-// the one most Borg setups were copied from, writes to database-backup/.
+// database-backup/ is where the Borg script in Immich's documentation puts it.
 func isDump(p string) bool {
 	dir, name := path.Split(p)
 	switch path.Base(dir) {
@@ -50,8 +48,7 @@ func isDump(p string) bool {
 	return false
 }
 
-// The name is worth more than the modification time, which any copy made
-// without -a resets to today.
+// Any copy made without -a resets the modification time, so the name goes first.
 func dumpTime(p string, mtime time.Time) time.Time {
 	if m := stamp.FindStringSubmatch(path.Base(p)); m != nil {
 		if t, err := time.ParseInLocation("20060102T150405", m[1], time.Local); err == nil {
@@ -88,9 +85,8 @@ func readDump(in io.Reader) (*register, error) {
 	return parse(buf)
 }
 
-// The folder Immich files something under, and the user it belongs to. The
-// user is what makes it safe to tell the media root from a path that merely
-// has a directory called upload in it.
+// Without the user id, any path with a directory called upload in it would
+// pass for the media root.
 var owned = regexp.MustCompile(`^(.*?)(?:upload|encoded-video|thumbs|profile)/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/`)
 
 func parse(in *bufio.Reader) (*register, error) {
@@ -110,8 +106,7 @@ func parse(in *bufio.Reader) (*register, error) {
 		if len(line) == 0 && err == io.EOF {
 			break
 		}
-		// The documented script runs pg_dump under docker exec -t, and the
-		// terminal that asks for turns every line ending into CRLF.
+		// docker exec -t, in Immich's documented script, writes CRLF.
 		line = bytes.TrimRight(line, "\r\n")
 
 		switch {
@@ -135,8 +130,7 @@ func parse(in *bufio.Reader) (*register, error) {
 		}
 	}
 
-	// A plain dump cut between two statements loads without one error, so the
-	// last line is the only thing that tells it from a whole one.
+	// A dump cut between two statements loads without a single error.
 	if !complete {
 		return nil, errors.New("it stops before its end")
 	}
@@ -156,8 +150,7 @@ func nextLine(in *bufio.Reader, line []byte) ([]byte, error) {
 	}
 }
 
-// The tables lost their plurals in v1.136 and both spellings are still in
-// people's backups.
+// v1.136 dropped the plurals.
 var wanted = map[string]string{
 	"asset": "asset", "assets": "asset",
 	"asset_file": "asset_file", "asset_files": "asset_file",
@@ -207,8 +200,7 @@ func (reg *register) add(table string, cols map[string]int, row []string) error 
 		if ph.path == "" {
 			return errors.New("it lists a photo with no path, so this is a version of Immich I do not know")
 		}
-		// Before there was a column to say so, external libraries were the
-		// ones that got the hash of their path.
+		// Older versions have no such column and hash the path of anything external.
 		byPath := ph.external
 		if _, says := cols["checksumAlgorithm"]; says {
 			byPath = get("checksumAlgorithm") != "sha1"

@@ -1,8 +1,6 @@
 name: Test
 
-# All three systems for the code, and on Linux a real Immich: four versions of
-# it, each filled with a small library, backed up, and broken one way at a
-# time. Every Monday as well, because Immich moves and this has to notice.
+# Every Monday as well: Immich moves, and this has to notice.
 
 on:
   push:

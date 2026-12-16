@@ -1,10 +1,7 @@
 package main
 
-// The promises in the README, checked by reading the source.
-//
-// This gets pointed at the only other copy of somebody's photos. A change that
-// taught it to write, or to phone anywhere, would compile and pass every other
-// test here.
+// This gets pointed at the only other copy of somebody's photos, so the promises
+// in the README are checked against the source.
 
 import (
 	"go/parser"
@@ -33,8 +30,7 @@ func sources(t *testing.T) []string {
 	return out
 }
 
-// Naming what is allowed instead of what is not: a list of forbidden calls is
-// always missing the next one.
+// A list of forbidden calls is always missing the next one.
 func TestItOnlyImportsWhatItNeeds(t *testing.T) {
 	allowed := map[string]bool{}
 	for _, p := range strings.Fields(`archive/tar bufio bytes compress/gzip crypto/sha1 encoding/hex errors flag

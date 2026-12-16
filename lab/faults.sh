@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-# Breaks the copies fill.sh left, one fault each, and checks what Rollcall says
-# about every one. The exit code and the words both have to be right: the first
-# version of this lab only looked at the code, and most copies were failing
-# over a second fault nobody had meant to put there.
+# Breaks the copies fill.sh left, one fault each, and checks the exit code and
+# the words.
 set -uo pipefail
 cd "$(dirname "$0")/../work"
 work=$PWD
@@ -57,7 +55,6 @@ restic -q -r "$work/restic" backup "$work/case"
 check 1 "1 photo is in the database and not in the backup" "one photo gone" here
 check 1 "1 photo is in the database and not in the backup" "one photo gone, from restic" bash -c "restic -q -r '$work/restic' dump latest / | '$work/rollcall' --map '/ext=$inside' -"
 
-# The layout of Immich's own Borg script: its dump, and no generated folders.
 new
 rm -rf backups thumbs encoded-video && mkdir database-backup && cp "$work/script.sql" database-backup/immich-database.sql
 check 0 "motion clip is missing, and Immich cuts them out" "the documented script" here
@@ -77,7 +74,7 @@ f=$(original 4)
 truncate -s $(($(stat -c %s "$f") / 2)) "$f"
 check 1 "1 file is not what was uploaded" "one photo cut in half" here
 
-# Same size, same date, one bit: what a failing disk leaves behind.
+# Same size and date: what a failing disk leaves behind.
 new
 python3 - "$(original 3)" <<'EOF'
 import os, sys
@@ -91,8 +88,7 @@ os.utime(sys.argv[1], ns=(st.st_atime_ns, st.st_mtime_ns))
 EOF
 check 1 "1 file is not what was uploaded" "one bit flipped" here
 
-# Immich 2.7 files the old photos under library/ too once the template is on,
-# and 3.4 only the new ones, so the number has to come from the folder.
+# 2.7 moves the old photos under library/ too, 3.4 only files the new ones.
 new
 filed=$(find library -type f -not -name '.immich' -not -name '*.xmp' | wc -l)
 rm -rf library
