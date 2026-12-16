@@ -197,7 +197,7 @@ func (r *roll) locate(p string, external bool, opt options) (string, place) {
 	}
 	longest, at := -1, ""
 	for _, m := range opt.maps {
-		if rest, ok := strings.CutPrefix(p, m[0]+"/"); ok && len(m[0]) > longest {
+		if rest, ok := strings.CutPrefix(p, m[0]+"/"); ok && len(m[0]) >= longest {
 			longest, at = len(m[0]), path.Join(m[1], rest)
 		}
 	}
@@ -217,6 +217,7 @@ func (r *roll) callNames(s *shelf, opt options) {
 	excluded, offline := 0, 0
 	links := map[string]bool{}
 	answered := map[string]bool{}
+	absent := map[string][]byte{}
 
 	for _, ph := range r.dump.reg.photos {
 		where, how := r.locate(ph.path, ph.external, opt)
@@ -248,6 +249,7 @@ func (r *roll) callNames(s *shelf, opt options) {
 			rebuilt = append(rebuilt, label)
 		case !ok:
 			missing = append(missing, label)
+			absent[label] = ph.sha1
 		case h.err != nil:
 			unread = append(unread, label+": "+h.err.Error())
 		case ph.sha1 == nil && h.size == 0:
@@ -292,12 +294,15 @@ func (r *roll) callNames(s *shelf, opt options) {
 		}
 	}
 	sort.Strings(strangers)
+	missing, strangers, moved := s.reunite(missing, absent, strangers)
 
 	if s.cutOff != nil && len(missing) > 0 {
 		r.add(Gap, count(len(missing), "photo was", "photos were")+" not reached before it broke off", missing...)
 		missing = nil
 	}
 	r.add(Lost, count(len(missing), "photo is", "photos are")+" in the database and not in the backup", missing...)
+	r.add(Lost, count(len(moved), "photo is", "photos are")+" here under another name than the database has", brief(moved,
+		"Immich renamed them after the dump: the pictures are safe, and a restore would still show them as missing")...)
 	r.add(Lost, count(len(changed), "file is", "files are")+" not what was uploaded", changed...)
 	if len(behind) > 0 {
 		var said []string
@@ -327,6 +332,34 @@ func (r *roll) callNames(s *shelf, opt options) {
 	if r.age > freshDump && len(strangers) == 0 {
 		r.add(Note, "the newest dump is "+days(r.age)+" old", "fine for an old copy, and not for last night's")
 	}
+}
+
+// Turning on the storage template renames the whole library in one go, and a
+// dump from before it points at names that are gone. Found on Immich 2.7.5,
+// where this called 13 photos lost that were all sitting in library/.
+func (s *shelf) reunite(missing []string, absent map[string][]byte, strangers []string) (lost, unclaimed, moved []string) {
+	bySum := map[string]string{}
+	for _, p := range strangers {
+		if h := s.files[p]; h.size > 0 && h.sha1 != nil {
+			bySum[string(h.sha1)] = p
+		}
+	}
+	claimed := map[string]bool{}
+	for _, label := range missing {
+		p, ok := bySum[string(absent[label])]
+		if !ok {
+			lost = append(lost, label)
+			continue
+		}
+		claimed[p] = true
+		moved = append(moved, label+"  is at "+p)
+	}
+	for _, p := range strangers {
+		if !claimed[p] {
+			unclaimed = append(unclaimed, p)
+		}
+	}
+	return lost, unclaimed, moved
 }
 
 // More files than the database knows about is the one finding with an innocent

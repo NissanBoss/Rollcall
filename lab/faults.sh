@@ -91,9 +91,12 @@ os.utime(sys.argv[1], ns=(st.st_atime_ns, st.st_mtime_ns))
 EOF
 check 1 "1 file is not what was uploaded" "one bit flipped" here
 
+# Immich 2.7 files the old photos under library/ too once the template is on,
+# and 3.4 only the new ones, so the number has to come from the folder.
 new
+filed=$(find library -type f -not -name '.immich' -not -name '*.xmp' | wc -l)
 rm -rf library
-check 1 "8 photos are in the database and not in the backup" "library/ left out" here
+check 1 "$filed photos are in the database and not in the backup" "library/ left out" here
 
 new
 mv library "$work/case/disk2" && ln -s /mnt/disk2/library library

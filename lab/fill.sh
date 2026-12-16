@@ -62,6 +62,34 @@ upload() {
     -F "deviceAssetId=$(basename "$file")" -F deviceId=lab "$@" | jq -r .id
 }
 
+awake() {
+  for _ in $(seq 90); do
+    curl -sf -m 3 "$url/server/ping" >/dev/null && return 0
+    sleep 2
+  done
+  echo "Immich never came up" >&2
+  return 1
+}
+# Immich 1.132 sometimes loses its own nightly dump: gzip finishes before
+# pg_dump has reported back, it calls that a failure, and the queue hangs. So
+# this waits for the file and not for the queue, and asks again if need be.
+dumps() { sudo find live/backups -name '*.sql.gz' | wc -l; }
+dump() {
+  local had
+  had=$(dumps)
+  for _ in 1 2 3 4; do
+    api POST jobs -H "$json" -d '{"name":"backup-database"}'
+    for _ in $(seq 30); do
+      [ "$(dumps)" -gt "$had" ] && return 0
+      sleep 1
+    done
+    dc restart server
+    awake
+  done
+  echo "no dump after four tries" >&2
+  return 1
+}
+
 mkdir -p photos "$DATA" "$EXT"
 for i in $(seq -w 1 24); do
   convert -seed "1$i" -size 800x600 plasma:fractal -quality 88 "photos/foto ñ $i.jpg"
@@ -81,11 +109,7 @@ cat >"$work/side.xmp" <<'EOF'
 EOF
 
 dc up -d --quiet-pull
-for i in $(seq 90); do
-  curl -sf -m 3 "$url/server/ping" >/dev/null && break
-  [ "$i" = 90 ] && { echo "Immich never came up"; false; }
-  sleep 2
-done
+awake
 who='"email":"lab@example.test","password":"only-for-the-lab"'
 curl -sSf "$url/auth/admin-sign-up" -H "$json" -d "{$who,\"name\":\"Lab\"}" >/dev/null
 token=$(curl -sSf "$url/auth/login" -H "$json" -d "{$who}" | jq -r .accessToken)
@@ -98,8 +122,7 @@ upload photos/clip.mp4 >/dev/null
 upload photos/MVIMG_1.jpg >/dev/null
 api POST users/profile-image -F "file=@$(ls photos/*01.jpg)" >/dev/null
 settle
-api POST jobs -H "$json" -d '{"name":"backup-database"}'
-settle
+dump
 sudo cp -a live day1
 
 # One photo in the bin and one deleted for good: neither is damage.
@@ -114,8 +137,7 @@ lib=$(api POST libraries -H "$json" -d "{\"ownerId\":\"$me\",\"importPaths\":[\"
 api POST "libraries/$lib/scan"
 sleep 5
 settle
-api POST jobs -H "$json" -d '{"name":"backup-database"}'
-settle
+dump
 
 # And the dump from the script in Immich's documentation, -t and all.
 docker exec -t rollcall-lab-database-1 pg_dump --clean --if-exists --dbname=immich --username=postgres >script.sql
