@@ -328,8 +328,8 @@ func (r *roll) callNames(s *shelf, opt options) {
 	}
 }
 
-// Immich 2.7 moves the whole library when the storage template is turned on, and
-// a dump from before that points at names that are gone.
+// Immich's storage template migration renames the whole library, and a dump from
+// before it points at names that are gone.
 func (s *shelf) reunite(missing []string, absent map[string][]byte, strangers []string) (lost, unclaimed, moved []string) {
 	bySum := map[string]string{}
 	for _, p := range strangers {

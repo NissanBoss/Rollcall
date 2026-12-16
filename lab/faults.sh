@@ -88,11 +88,9 @@ os.utime(sys.argv[1], ns=(st.st_atime_ns, st.st_mtime_ns))
 EOF
 check 1 "1 file is not what was uploaded" "one bit flipped" here
 
-# 2.7 moves the old photos under library/ too, 3.4 only files the new ones.
 new
-filed=$(find library -type f -not -name '.immich' -not -name '*.xmp' | wc -l)
 rm -rf library
-check 1 "$filed photos are in the database and not in the backup" "library/ left out" here
+check 1 "8 photos are in the database and not in the backup" "library/ left out" here
 
 new
 mv library "$work/case/disk2" && ln -s /mnt/disk2/library library
@@ -137,5 +135,8 @@ check 1 "files Immich has never heard of" "the dumps stopped nine days ago" here
 new day1
 cp "$work/day2/$(cd "$work/day2" && newest)" backups/
 check 1 "8 photos are in the database and not in the backup" "the photos are older than the dump" here
+
+new day3
+check 1 "photos are here under another name than the database has" "renamed after the dump" here
 
 exit $wrong

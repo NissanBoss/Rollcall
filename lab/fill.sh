@@ -33,14 +33,16 @@ configure() {
   api GET system-config | jq "$1" >config.json
   api PUT system-config -H "$json" -d @config.json >/dev/null
 }
+# Paused counts: Immich holds back the metadata queue while it loads its map
+# data, and the photos in it have not been filed yet.
 busy() {
   if [ -z "${queues:-}" ]; then
     if api GET queues >/dev/null 2>&1; then queues=queues; else queues=jobs; fi
   fi
   if [ "$queues" = queues ]; then
-    api GET queues | jq '[.[].statistics | .active + .waiting + .delayed] | add'
+    api GET queues | jq '[.[].statistics | .active + .waiting + .delayed + .paused] | add'
   else
-    api GET jobs | jq '[.[].jobCounts | .active + .waiting + .delayed] | add'
+    api GET jobs | jq '[.[].jobCounts | .active + .waiting + .delayed + .paused] | add'
   fi
 }
 # The queue goes empty for an instant between one job and the ones it starts.
@@ -137,6 +139,11 @@ dump
 # The script in Immich's documentation uses -t too.
 docker exec -t rollcall-lab-database-1 pg_dump --clean --if-exists --dbname=immich --username=postgres >script.sql
 sudo cp -a live day2
+
+api PUT jobs/storageTemplateMigration -H "$json" -d '{"command":"start","force":false}' >/dev/null
+sleep 2
+settle
+sudo cp -a live day3
 dc exec -T database psql -U postgres immich -Atc 'select count(*) from asset' 2>/dev/null ||
   dc exec -T database psql -U postgres immich -Atc 'select count(*) from assets'
 dc down -v
