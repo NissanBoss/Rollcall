@@ -43,8 +43,9 @@
       <p class="small">Free and MIT licensed. Windows, Linux and Mac.</p>
     </div>
 
-    <div class="sheet">
+    <div class="sheet" id="sheet">
       <p class="job"><span>Last night's backup</span> <b>finished, no errors</b></p>
+      <div class="roll">
       <ol class="photos">
         <li class="here">
           <span class="slot"><svg viewBox="0 0 120 90" role="img" aria-label="A beach with a red umbrella"><path fill="#9fd3e6" d="M0 0h120v90H0z"/><circle cx="92" cy="19" r="9" fill="#fff3c4"/><path fill="#2f8fa8" d="M0 42h120v20H0z"/><path fill="#58b0c0" d="M0 55q15-5 30 0t30 0 30 0 30 0v10H0z"/><path fill="#ecd6a3" d="M0 64q60-9 120 2v24H0z"/><path stroke="#6b4a2f" stroke-width="2" d="M41 36l5 42"/><path fill="#d6453d" d="M18 45q18-25 44-5z"/><path fill="#f7efe0" d="M30 43q5-14 11-15l7 13z"/></svg></span>
@@ -107,8 +108,10 @@
           <span class="mark">here</span>
         </li>
       </ol>
+      </div>
       <div class="tally">
-        <p id="tally"><b>10 of 12 answered.</b> IMG_2036 is gone and IMG_2041 is damaged.</p>
+        <p id="count" aria-hidden="true"></p>
+        <p id="verdict"><b>10 of 12 answered.</b> IMG_2036 is gone and IMG_2041 is damaged.</p>
         <button type="button" id="again" hidden>Call again</button>
       </div>
     </div>

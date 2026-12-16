@@ -1,31 +1,56 @@
-const photos = [...document.querySelectorAll('.photos li')]
-const tally = document.getElementById('tally')
+const sheet = document.getElementById('sheet')
+const roll = sheet.querySelector('.roll')
+const photos = [...sheet.querySelectorAll('.photos li')]
+const count = document.getElementById('count')
 const again = document.getElementById('again')
-const verdict = [...tally.childNodes]
 const pause = ms => new Promise(done => setTimeout(done, ms))
 
+const frame = document.createElement('span')
+frame.className = 'frame'
+roll.append(frame)
+
+function moveTo(li) {
+  const slot = li.querySelector('.slot')
+  frame.style.width = slot.offsetWidth + 14 + 'px'
+  frame.style.height = slot.offsetHeight + 14 + 'px'
+  frame.style.transform = `translate(${slot.offsetLeft - 7}px, ${slot.offsetTop - 7}px)`
+  frame.classList.remove('bad')
+}
+
 async function callRoll() {
-  again.hidden = true
   photos.forEach(li => li.classList.add('waiting'))
-  tally.textContent = 'Every photo seems to be there.'
-  await pause(1400)
+  count.textContent = '0 of 12 answered.'
+  frame.style.transition = 'none'
+  moveTo(photos[0])
+  frame.offsetWidth
+  frame.style.transition = ''
+  sheet.classList.add('calling')
+  await pause(1100)
   let answered = 0
   for (const li of photos) {
     const fine = li.classList.contains('here')
-    li.classList.add('called')
-    await pause(fine ? 170 : 650)
-    li.classList.remove('waiting', 'called')
+    moveTo(li)
+    await pause(240)
+    li.classList.remove('waiting')
+    frame.classList.toggle('bad', !fine)
     if (fine) answered++
-    tally.textContent = `${answered} answered.`
-    await pause(fine ? 90 : 900)
+    count.textContent = `${answered} of 12 answered.`
+    await pause(fine ? 130 : 800)
   }
-  tally.replaceChildren(...verdict)
-  again.hidden = false
+  await pause(300)
+  sheet.classList.remove('calling')
 }
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  again.hidden = false
   again.addEventListener('click', callRoll)
-  callRoll()
+  photos.forEach(li => li.classList.add('waiting'))
+  sheet.classList.add('calling')
+  new IntersectionObserver((seen, watcher) => {
+    if (!seen.some(entry => entry.isIntersecting)) return
+    watcher.disconnect()
+    callRoll()
+  }, { threshold: 0.4 }).observe(sheet)
 }
 
 const get = document.getElementById('get')
