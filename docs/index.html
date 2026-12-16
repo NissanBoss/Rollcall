@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Rollcall: which photos would not come back from your Immich backup</title>
+<meta name="description" content="Rollcall reads your Immich backup and names every photo that would not come back. A folder, a tar, restic or Borg. Nothing is restored and nothing is written.">
+<link rel="canonical" href="https://nissanboss.github.io/Rollcall/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your backup says it worked. Are your photos in it?">
+<meta property="og:description" content="Rollcall reads your Immich backup and names every photo that would not come back.">
+<meta property="og:url" content="https://nissanboss.github.io/Rollcall/">
+<meta property="og:image" content="https://nissanboss.github.io/Rollcall/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10201a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top wrap">
+  <a class="brand" href="./">Rollcall</a>
+  <nav aria-label="Page">
+    <a href="#use">How to use it</a>
+    <a href="#limits">Limits</a>
+    <a href="https://github.com/NissanBoss/Rollcall">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div>
+      <h1>Your backup says it worked. Are your photos in it?</h1>
+      <p class="lead">Rollcall reads your Immich backup and names every photo that would not come back. You don't have to restore anything.</p>
+      <p class="actions">
+        <a class="button" id="get" href="#download">Download</a>
+        <a class="plain" href="https://github.com/NissanBoss/Rollcall">Read the source</a>
+      </p>
+      <p class="small">Free and MIT licensed. Windows, Linux and Mac.</p>
+    </div>
+
+    <div class="sheet">
+      <p class="job"><span>Last night's backup</span> <b>finished, no errors</b></p>
+      <ol class="photos">
+        <li class="here">
+          <span class="slot"><svg viewBox="0 0 120 90" role="img" aria-label="A beach with a red umbrella"><path fill="#9fd3e6" d="M0 0h120v90H0z"/><circle cx="92" cy="19" r="9" fill="#fff3c4"/><path fill="#2f8fa8" d="M0 42h120v20H0z"/><path fill="#58b0c0" d="M0 55q15-5 30 0t30 0 30 0 30 0v10H0z"/><path fill="#ecd6a3" d="M0 64q60-9 120 2v24H0z"/><path stroke="#6b4a2f" stroke-width="2" d="M41 36l5 42"/><path fill="#d6453d" d="M18 45q18-25 44-5z"/><path fill="#f7efe0" d="M30 43q5-14 11-15l7 13z"/></svg></span>
+          <span class="name">IMG_2031</span>
+          <span class="mark">here</span>
+        </li>
+        <li class="here">
+          <span class="slot"><svg viewBox="0 0 120 90" role="img" aria-label="A birthday cake with candles"><path fill="#5b3350" d="M0 0h120v90H0z"/><path fill="#7b4668" d="M0 66h120v24H0z"/><ellipse cx="60" cy="74" rx="42" ry="7" fill="#f2e9e4"/><path fill="#f3b8c0" d="M28 47h64v26H28z"/><path fill="#fff6ee" d="M28 47h64v7q-5 7-10 0-6 8-12 0-5 7-11 0-6 8-12 0-5 7-10 0-5 5-9 0z"/><path stroke="#7fc4d8" stroke-width="3" d="M44 47V33M60 47V31M76 47V33"/><g fill="#ffd45e"><ellipse cx="44" cy="28" rx="2.6" ry="4.5"/><ellipse cx="60" cy="26" rx="2.6" ry="4.5"/><ellipse cx="76" cy="28" rx="2.6" ry="4.5"/></g></svg></span>
+          <span class="name">IMG_2032</span>
+          <span class="mark">here</span>
+        </li>
+        <li class="here">
+          <span class="slot"><svg viewBox="0 0 120 90" role="img" aria-label="A brown dog on the grass"><path fill="#b9d9c8" d="M0 0h120v50H0z"/><path fill="#5f9a5a" d="M0 46q60-10 120 0v44H0z"/><path fill="#8a5a35" d="M38 90q0-26 22-26t22 26z"/><ellipse cx="60" cy="46" rx="20" ry="21" fill="#a56d41"/><path fill="#6d4426" d="M42 32q-13 3-9 27 10 0 12-17zM78 32q13 3 9 27-10 0-12-17z"/><ellipse cx="60" cy="55" rx="10" ry="9" fill="#ead2b4"/><g fill="#22180f"><circle cx="52" cy="43" r="2.4"/><circle cx="68" cy="43" r="2.4"/><ellipse cx="60" cy="51" rx="4" ry="2.8"/></g><path fill="#d96b6b" d="M57 58h6v5a3 3 0 0 1-6 0z"/></svg></span>
+          <span class="name">IMG_2033</span>
+          <span class="mark">here</span>
+        </li>
+        <li class="here">
+          <span class="slot"><svg viewBox="0 0 120 90" role="img" aria-label="Mountains over a lake"><path fill="#f3c99f" d="M0 0h120v90H0z"/><circle cx="30" cy="27" r="8" fill="#fff0d2"/><path fill="#8d86a8" d="M0 56l28-30 20 20 24-34 48 46v6H0z"/><path fill="#f6f1ee" d="M72 12l12 12-7 2-5-3-6 4-2-4z"/><path fill="#4c5a78" d="M0 60l30-15 30 13 34-15 26 13v8H0z"/><path fill="#6f86a3" d="M0 62h120v28H0z"/><path stroke="#f3c99f" stroke-width="1.5" d="M18 70h26M52 76h34M22 82h18"/></svg></span>
+          <span class="name">IMG_2034</span>
+          <span class="mark">here</span>
+        </li>
+        <li class="here">
+          <span class="slot"><svg viewBox="0 0 120 90" role="img" aria-label="A cat at a window"><path fill="#d9b48b" d="M0 0h120v90H0z"/><path fill="#a9d4e8" d="M22 8h76v62H22z"/><path fill="#83b46f" d="M22 52q36-14 76 0v18H22z"/><path stroke="#f8f1e7" stroke-width="4" fill="none" d="M22 8h76v62H22zM60 8v62"/><path fill="#b98a5c" d="M12 70h96v8H12z"/><path fill="#2d2a33" d="M66 70q-3-24 9-29l-1-11 7 5h6l7-5-1 12q10 6 8 28z"/><path stroke="#2d2a33" stroke-width="5" stroke-linecap="round" fill="none" d="M69 68q-16 2-17 15"/></svg></span>
+          <span class="name">IMG_2035</span>
+          <span class="mark">here</span>
+        </li>
+        <li class="absent">
+          <span class="slot"><svg viewBox="0 0 120 90" role="img" aria-label="Two grandparents smiling"><path fill="#7fa3a0" d="M0 0h120v90H0z"/><path fill="#5f8581" d="M0 0h16v90H0zM32 0h16v90H32zM64 0h16v90H64zM96 0h16v90H96z" opacity=".5"/><path fill="#34506e" d="M14 90q0-30 27-30t27 30z"/><path fill="#b4485a" d="M55 90q0-27 25-27t25 27z"/><circle cx="41" cy="41" r="16" fill="#e8b896"/><circle cx="80" cy="46" r="15" fill="#f0c8a8"/><path fill="#ece9e4" d="M25 40q-1-18 16-18t16 18q-6-9-16-9t-16 9zM63 50q-4-23 17-23t17 23q-5-12-17-12t-17 12z"/><g fill="none" stroke="#3a2b25" stroke-width="1.5" stroke-linecap="round"><circle cx="35" cy="41" r="4"/><circle cx="47" cy="41" r="4"/><path d="M39 41h4M36 49q5 5 10 0M75 53q5 5 10 0M73 46h3M84 46h3"/></g></svg></span>
+          <span class="name">IMG_2036</span>
+          <span class="mark">absent</span>
+        </li>
+        <li class="here">
+          <span class="slot"><svg viewBox="0 0 120 90" role="img" aria-label="A snowman in a scarf"><path fill="#b7cbe0" d="M0 0h120v90H0z"/><path fill="#f4f8fb" d="M0 68q60-14 120 0v22H0z"/><path fill="#3f6b57" d="M88 66l12-38 12 38zM6 66l9-28 9 28z"/><circle cx="58" cy="64" r="18" fill="#fff"/><circle cx="58" cy="37" r="12" fill="#fff"/><path fill="#c9382f" d="M46 45h24v5H46zM62 48h6v14h-6z"/><path fill="#28303a" d="M47 27h22v3H47zM51 14h14v14H51z"/><circle cx="54" cy="36" r="1.5"/><circle cx="62" cy="36" r="1.5"/><path fill="#ea8a35" d="M58 39l11 2-11 2z"/></svg></span>
+          <span class="name">IMG_2037</span>
+          <span class="mark">here</span>
+        </li>
+        <li class="here">
+          <span class="slot"><svg viewBox="0 0 120 90" role="img" aria-label="A city at night"><path fill="#1d2547" d="M0 0h120v90H0z"/><circle cx="95" cy="18" r="7" fill="#f3ead0"/><path fill="#34407a" d="M0 40h18v50H0zM36 28h20v62H36zM76 36h22v54H76z"/><path fill="#12172f" d="M14 50h26v40H14zM52 44h28v46H52zM94 52h26v38H94z"/><path fill="#ffcf66" d="M19 56h4v4h-4zM29 56h4v4h-4zM19 68h4v4h-4zM58 50h4v4h-4zM68 50h4v4h-4zM68 62h4v4h-4zM58 74h4v4h-4zM100 58h4v4h-4zM109 70h4v4h-4zM42 34h3v3h-3zM84 41h3v3h-3zM29 78h4v4h-4z"/></svg></span>
+          <span class="name">IMG_2038</span>
+          <span class="mark">here</span>
+        </li>
+        <li class="here">
+          <span class="slot"><svg viewBox="0 0 120 90" role="img" aria-label="A sunflower"><path fill="#86c5e4" d="M0 0h120v90H0z"/><path fill="#4d8a4a" d="M0 76h120v14H0zM57 48h5v36h-5z"/><path fill="#5fa257" d="M60 72q16-16 26-6-10 12-26 8z"/><g fill="#f5b921"><ellipse cx="60" cy="18" rx="6" ry="13"/><ellipse cx="60" cy="58" rx="6" ry="13"/><ellipse cx="40" cy="38" rx="13" ry="6"/><ellipse cx="80" cy="38" rx="13" ry="6"/><ellipse cx="46" cy="24" rx="6" ry="13" transform="rotate(-45 46 24)"/><ellipse cx="74" cy="24" rx="6" ry="13" transform="rotate(45 74 24)"/><ellipse cx="46" cy="52" rx="6" ry="13" transform="rotate(45 46 52)"/><ellipse cx="74" cy="52" rx="6" ry="13" transform="rotate(-45 74 52)"/></g><circle cx="60" cy="38" r="12" fill="#6a3f1f"/></svg></span>
+          <span class="name">IMG_2039</span>
+          <span class="mark">here</span>
+        </li>
+        <li class="here">
+          <span class="slot"><svg viewBox="0 0 120 90" role="img" aria-label="A sailing boat"><path fill="#f7dfb9" d="M0 0h120v90H0z"/><path fill="#ef9a6c" d="M0 34h120v20H0z"/><circle cx="84" cy="46" r="11" fill="#fff1cf"/><path fill="#2c6480" d="M0 54h120v36H0z"/><path fill="#fffaf0" d="M50 14v46H24z"/><path fill="#d8574a" d="M54 22v38h22z"/><path fill="#4b2f22" d="M22 63h60l-9 11H32z"/><path stroke="#fff1cf" stroke-width="1.5" d="M72 80h26M88 70h16M14 82h20"/></svg></span>
+          <span class="name">IMG_2040</span>
+          <span class="mark">here</span>
+        </li>
+        <li class="damaged">
+          <span class="slot"><svg viewBox="0 0 120 90" role="img" aria-label="A child flying a kite"><path fill="#a5d8ee" d="M0 0h120v90H0z"/><path fill="#fff" d="M66 25h24a6 6 0 0 0-6-8 8 8 0 0 0-15 2 4 4 0 0 0-3 6z"/><path fill="#7cb85c" d="M0 74q50-26 120-6v22H0z"/><path fill="#e0503f" d="M22 8l14 8-4 18-16-10z"/><path fill="#f6c443" d="M22 8l4 19-10-3z"/><path fill="none" stroke="#39424d" d="M32 34q12 22 44 18"/><path fill="#3b5ea8" d="M78 52h10l3 14H76z"/><path stroke="#2c3550" stroke-width="3.5" d="M80 65v10M87 65v10"/><path stroke="#e8b896" stroke-width="3" d="M80 55l-6-4"/><circle cx="83" cy="46" r="6" fill="#e8b896"/><path fill="#5a3522" d="M77 45q0-7 6-7t6 7q-6-4-12 0z"/><g class="rot"><path fill="#8f9490" d="M0 47h120v43H0z"/><path fill="#b7508f" d="M0 47h74v4H0z"/><path fill="#57b7a4" d="M30 51h90v3H30z"/><path fill="#e2cf5c" d="M0 54h41v3H0z"/></g></svg></span>
+          <span class="name">IMG_2041</span>
+          <span class="mark">damaged</span>
+        </li>
+        <li class="here">
+          <span class="slot"><svg viewBox="0 0 120 90" role="img" aria-label="A hot air balloon"><path fill="#c9c3ea" d="M0 0h120v90H0z"/><path fill="#f5b9a5" d="M0 62h120v28H0z"/><path fill="#8c7bb0" d="M0 78q30-14 60-4t60-6v22H0z"/><path fill="#e7664c" d="M60 8q24 0 24 23 0 14-16 27H52Q36 45 36 31 36 8 60 8z"/><path fill="#ffd27a" d="M60 8q11 2 11 23 0 14-7 27h-8q-7-13-7-27 0-21 11-23z"/><path stroke="#5b4033" d="M53 58l2 8M67 58l-2 8"/><path fill="#7a4f34" d="M54 66h12v8H54z"/></svg></span>
+          <span class="name">IMG_2042</span>
+          <span class="mark">here</span>
+        </li>
+      </ol>
+      <div class="tally">
+        <p id="tally"><b>10 of 12 answered.</b> IMG_2036 is gone and IMG_2041 is damaged.</p>
+        <button type="button" id="again" hidden>Call again</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap faults">
+    <div class="head">
+      <h2>It can finish without errors and still lose your photos</h2>
+      <p>A backup job reports that it copied what it found. It has no idea what was supposed to be there. Open one to see what Rollcall says about it.</p>
+    </div>
+    <div class="list">
+      <details name="fault" open>
+        <summary>The library was on another disk, and only the link got copied</summary>
+        <pre tabindex="0"><b>[LOST]</b> 12 photos are on the other side of a link
+         immich/library is a link to /mnt/disk2/library, and what got backed up is the link
+
+0 of 12 photos and videos answered.</pre>
+      </details>
+      <details name="fault">
+        <summary>The database dump stopped nine days ago</summary>
+        <pre tabindex="0"><b>[LOST]</b> 3 files are here and not in the database
+         the newest dump is 9 days old, so these would come back as files Immich has never heard of
+         immich/library/admin/2024/2024-08-11/IMG_2040.jpg
+         immich/library/admin/2024/2024-08-11/IMG_2041.jpg
+         immich/library/admin/2024/2024-08-11/IMG_2042.jpg</pre>
+      </details>
+      <details name="fault">
+        <summary>A photo went bad on the disk and was copied bad</summary>
+        <pre tabindex="0"><b>[LOST]</b> 1 file is not what was uploaded
+         IMG_2041.jpg  /data/library/admin/2024/2024-08-11/IMG_2041.jpg
+
+11 of 12 photos and videos answered.</pre>
+      </details>
+      <details name="fault">
+        <summary>The dump was cut off halfway</summary>
+        <pre tabindex="0"><b>[LOST]</b> a database dump does not read, and it is the one a restore would use
+         immich/backups/immich-db-backup-20261216T020000-v3.4.2-pg14.19.sql.gz: it is cut short or damaged (unexpected EOF)
+
+There is no register to call, so no photo was checked.</pre>
+      </details>
+      <details name="fault">
+        <summary>Immich renamed the library after the dump was made</summary>
+        <pre tabindex="0"><b>[LOST]</b> 3 photos are here under another name than the database has
+         Immich renamed them after the dump: the pictures are safe, and a restore would still show them as missing
+
+9 of 12 photos and videos answered.</pre>
+      </details>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap how">
+      <h2>The list of names is already in your backup</h2>
+      <div class="pair">
+        <p><strong>Immich takes a fingerprint of every file you upload.</strong> It keeps the SHA-1 in its database, and every night it writes a copy of that database next to your photos.</p>
+        <p><strong>Rollcall reads that list and calls it.</strong> It hashes each original in the backup and compares. One changed bit is enough for a photo to fail, and you get its name while you still have a server to rescue it from.</p>
+      </div>
+      <figure class="match">
+        <div><span>in the dump</span><code>IMG_2041.jpg  <i>4c1e90a7</i></code></div>
+        <div><span>in the backup</span><code>IMG_2041.jpg  <i class="off">b83f02d5</i></code></div>
+        <figcaption>Same name, same size, same date. Not the same photo.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap use" id="use">
+    <div class="head">
+      <h2>Point it at the backup you have</h2>
+      <p>It is one file and needs no Docker, no Postgres and no second server. restic and Borg do their own decrypting, so Rollcall never sees a password.</p>
+    </div>
+    <dl class="commands">
+      <div><dt>A folder</dt><dd><code>rollcall /backups/immich</code></dd></div>
+      <div><dt>A tar</dt><dd><code>rollcall immich.tar.gz</code></dd></div>
+      <div><dt>restic</dt><dd><code>restic dump latest / | rollcall -</code></dd></div>
+      <div><dt>Borg</dt><dd><code>borg export-tar repo::archive - | rollcall -</code></dd></div>
+      <div><dt>Every night</dt><dd><code>rollcall --quiet /backups/immich</code><p>Prints nothing when every photo answers, so cron only mails you when something is wrong.</p></dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap limits" id="limits">
+    <h2>What it cannot tell you</h2>
+    <ul>
+      <li><strong>That Immich will start.</strong> It checks the photos and the list of them. It does not load the database, so it does not replace a real test restore.</li>
+      <li><strong>That an external library is intact.</strong> For those Immich fingerprints the path and not the picture. Rollcall can see that the file is there, and says that is all it knows.</li>
+      <li><strong>That a photo was fine to begin with.</strong> If it was broken when you uploaded it, it matches.</li>
+      <li><strong>How it does on a huge library.</strong> So far it has only met small ones made for testing. If you try it on yours, <a href="https://github.com/NissanBoss/Rollcall/issues">say how it went</a>.</li>
+    </ul>
+  </section>
+
+  <section class="wrap proof">
+    <div>
+      <h2>Tested by breaking real backups</h2>
+      <p>On every change, and every Monday, GitHub starts a real Immich, uploads photos, takes its database dump and then breaks copies of it one way at a time. It does that with Immich 1.132, 2.7, 3.4 and the 4.0 release candidate. <a href="https://github.com/NissanBoss/Rollcall/tree/main/lab">The scripts are public</a>.</p>
+    </div>
+    <div>
+      <h2>When to use something else</h2>
+      <p>Immich 3 has its own <a href="https://docs.immich.app/administration/system-integrity">integrity report</a>. Use it as well: it checks the live server, and Rollcall checks the backup. If you back up more than Immich, <a href="https://github.com/kd-011/restore-drill">restore-drill</a> restores several kinds of backup and runs the checks you write.</p>
+    </div>
+  </section>
+
+  <section class="band end" id="download">
+    <div class="wrap">
+      <h2>Call the roll on last night's backup</h2>
+      <ul class="files">
+        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-windows.zip"><b>Windows</b> zip, 1.2 MB</a></li>
+        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-linux.tar.gz"><b>Linux</b> tar.gz, 1.2 MB</a></li>
+        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-linux-arm.tar.gz"><b>Linux on ARM</b> tar.gz, 1.1 MB</a></li>
+        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-mac-apple.tar.gz"><b>Mac, Apple silicon</b> tar.gz, 1.1 MB</a></li>
+        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-mac-intel.tar.gz"><b>Mac, Intel</b> tar.gz, 1.2 MB</a></li>
+      </ul>
+      <p>Unpack it and run it from a terminal. It never writes to the backup and never opens a connection, and a test fails the build if that changes.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Rollcall is an independent project and not part of Immich.</p>
+  <p><a href="https://github.com/NissanBoss/Rollcall">Source</a> <a href="https://github.com/NissanBoss/Rollcall/issues">Report a problem</a> <a href="https://github.com/NissanBoss/Rollcall/blob/main/LICENSE">MIT licence</a></p>
+</footer>
+<script src="page.js" defer></script>
+</body>
+</html>

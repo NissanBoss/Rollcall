@@ -3,6 +3,7 @@
 Which photos would not come back from your Immich backup.
 
 It reads the backup, not the server, and restores nothing.
+See it call the roll at [nissanboss.github.io/Rollcall](https://nissanboss.github.io/Rollcall/).
 
 ```
 $ rollcall /backups/immich
