@@ -1,0 +1,29 @@
+services:
+  server:
+    image: ghcr.io/immich-app/immich-server:${IMMICH}
+    volumes:
+      - ${DATA}:${MEDIA}
+      - ${EXT}:/ext:ro
+    environment:
+      DB_HOSTNAME: database
+      DB_PASSWORD: postgres
+      DB_USERNAME: postgres
+      DB_DATABASE_NAME: immich
+      REDIS_HOSTNAME: redis
+    ports:
+      - '127.0.0.1:2283:2283'
+    depends_on: [redis, database]
+    restart: always
+
+  redis:
+    image: docker.io/valkey/valkey:9
+
+  database:
+    image: ${POSTGRES}
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: immich
+      POSTGRES_INITDB_ARGS: '--data-checksums'
+    command: ${PGCOMMAND}
+    shm_size: 128mb

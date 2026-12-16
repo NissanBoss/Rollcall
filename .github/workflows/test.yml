@@ -1,0 +1,72 @@
+name: Test
+
+# All three systems for the code, and on Linux a real Immich: four versions of
+# it, each filled with a small library, backed up, and broken one way at a
+# time. Every Monday as well, because Immich moves and this has to notice.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+
+      - name: Formatting
+        shell: bash
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Tests
+        run: go test ./...
+
+      - name: Nonsense in place of a dump
+        if: matrix.os == 'ubuntu-latest'
+        run: go test -fuzz FuzzDump -fuzztime 30s .
+
+  immich:
+    strategy:
+      fail-fast: false
+      matrix:
+        immich: [v1.132.3, v2.7.5, v3.4.2, v4.0.0-rc.2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IMMICH: ${{ matrix.immich }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick ffmpeg libimage-exiftool-perl jq restic borgbackup >/dev/null
+          mkdir -p work && go build -o work/rollcall .
+
+      - name: Fill Immich and keep what it leaves
+        run: bash lab/fill.sh
+
+      - name: Break it, one fault at a time
+        run: bash lab/faults.sh

@@ -1,0 +1,9 @@
+rollcall
+rollcall.exe
+rollcall-check
+rollcall-check.exe
+dist/
+work/
+
+*.test
+*.out
