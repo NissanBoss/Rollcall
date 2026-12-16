@@ -22,14 +22,14 @@
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 
-<header class="top wrap">
+<header class="top"><div class="wrap">
   <a class="brand" href="./">Rollcall</a>
   <nav aria-label="Page">
     <a href="#use">How to use it</a>
     <a href="#limits">Limits</a>
     <a href="https://github.com/NissanBoss/Rollcall">GitHub</a>
   </nav>
-</header>
+</div></header>
 
 <main id="main">
   <section class="hero wrap">
@@ -37,7 +37,7 @@
       <h1>Your backup says it worked. Are your photos in it?</h1>
       <p class="lead">Rollcall reads your Immich backup and names every photo that would not come back. You don't have to restore anything.</p>
       <p class="actions">
-        <a class="button" id="get" href="#download">Download</a>
+        <a class="button" id="get" href="#download"><span>Download</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path class="shaft" d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 14h11"/></svg></a>
         <a class="plain" href="https://github.com/NissanBoss/Rollcall">Read the source</a>
       </p>
       <p class="small">Free and MIT licensed. Windows, Linux and Mac.</p>
@@ -216,11 +216,11 @@ There is no register to call, so no photo was checked.</pre>
     <div class="wrap">
       <h2>Call the roll on last night's backup</h2>
       <ul class="files">
-        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-windows.zip"><b>Windows</b> zip, 1.2 MB</a></li>
-        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-linux.tar.gz"><b>Linux</b> tar.gz, 1.2 MB</a></li>
-        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-linux-arm.tar.gz"><b>Linux on ARM</b> tar.gz, 1.1 MB</a></li>
-        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-mac-apple.tar.gz"><b>Mac, Apple silicon</b> tar.gz, 1.1 MB</a></li>
-        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-mac-intel.tar.gz"><b>Mac, Intel</b> tar.gz, 1.2 MB</a></li>
+        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-windows.zip"><b>Windows</b> <span>zip, 1.2 MB</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path class="shaft" d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 14h11"/></svg></a></li>
+        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-linux.tar.gz"><b>Linux</b> <span>tar.gz, 1.2 MB</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path class="shaft" d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 14h11"/></svg></a></li>
+        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-linux-arm.tar.gz"><b>Linux on ARM</b> <span>tar.gz, 1.1 MB</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path class="shaft" d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 14h11"/></svg></a></li>
+        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-mac-apple.tar.gz"><b>Mac, Apple silicon</b> <span>tar.gz, 1.1 MB</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path class="shaft" d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 14h11"/></svg></a></li>
+        <li><a href="https://github.com/NissanBoss/Rollcall/releases/latest/download/rollcall-mac-intel.tar.gz"><b>Mac, Intel</b> <span>tar.gz, 1.2 MB</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path class="shaft" d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 14h11"/></svg></a></li>
       </ul>
       <p>Unpack it and run it from a terminal. It never writes to the backup and never opens a connection, and a test fails the build if that changes.</p>
     </div>

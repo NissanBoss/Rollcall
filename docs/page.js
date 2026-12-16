@@ -54,25 +54,57 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 const get = document.getElementById('get')
+const label = get.querySelector('span')
 const latest = 'https://github.com/NissanBoss/Rollcall/releases/latest/download/'
 if (navigator.userAgent.includes('Windows')) {
   get.href = latest + 'rollcall-windows.zip'
-  get.textContent = 'Download for Windows'
+  label.textContent = 'Download for Windows'
 } else if (navigator.userAgent.includes('Linux x86_64')) {
   get.href = latest + 'rollcall-linux.tar.gz'
-  get.textContent = 'Download for Linux'
+  label.textContent = 'Download for Linux'
 }
 
 for (const code of document.querySelectorAll('.commands code')) {
   const button = document.createElement('button')
   button.type = 'button'
   button.className = 'copy'
-  button.textContent = 'Copy'
+  for (const word of ['Copy', 'Copied']) {
+    const span = document.createElement('span')
+    span.textContent = word
+    button.append(span)
+  }
+  button.lastChild.className = 'done'
   button.setAttribute('aria-label', 'Copy ' + code.textContent)
   button.addEventListener('click', async () => {
     await navigator.clipboard.writeText(code.textContent)
-    button.textContent = 'Copied'
-    setTimeout(() => { button.textContent = 'Copy' }, 1500)
+    button.classList.add('copied')
+    setTimeout(() => button.classList.remove('copied'), 1500)
   })
   code.after(button)
+}
+
+const header = document.querySelector('.top')
+const mark = () => header.classList.toggle('moved', scrollY > 8)
+addEventListener('scroll', mark, { passive: true })
+mark()
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const rise = new IntersectionObserver(seen => {
+    seen.filter(entry => entry.isIntersecting).forEach(({ target }, i) => {
+      rise.unobserve(target)
+      target.style.transitionDelay = i * 60 + 'ms'
+      target.classList.add('rising')
+      target.classList.remove('below')
+      setTimeout(() => {
+        target.classList.remove('rising')
+        target.style.transitionDelay = ''
+      }, 700 + i * 60)
+    })
+  }, { rootMargin: '0px 0px -8% 0px' })
+  const parts = '.head, .list, .how > *, .commands > div, .limits > h2, .limits li, .proof > div, .end h2, .files li, .end p'
+  for (const part of document.querySelectorAll(parts)) {
+    if (part.getBoundingClientRect().top < innerHeight) continue
+    part.classList.add('below')
+    rise.observe(part)
+  }
 }
